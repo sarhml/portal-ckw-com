@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩客 · 资料索引与信息整理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f3f4f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1e2b3c;
+            padding: 0 1.2rem 2.8rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page-wrapper {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* hero 横幅 */
+        .hero {
+            background: linear-gradient(145deg, #edf0f5 0%, #dce2ec 100%);
+            border-radius: 28px;
+            padding: 3.2rem 2.4rem 2.6rem;
+            margin: 2.4rem 0 2rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e7ef;
+            transition: box-shadow 0.2s ease;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #1b2a3e;
+            margin-bottom: 0.4rem;
+        }
+        .hero h1 small {
+            font-size: 1.1rem;
+            font-weight: 400;
+            display: block;
+            color: #4f637b;
+            margin-top: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+        .hero .tagline {
+            margin-top: 1.4rem;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(1px);
+            display: inline-block;
+            padding: 0.35rem 1.6rem;
+            border-radius: 40px;
+            color: #2c3d53;
+            border: 1px solid #d3dbe7;
+            font-weight: 430;
+        }
+
+        /* 通用卡片 */
+        .card {
+            background-color: #ffffff;
+            border-radius: 22px;
+            padding: 2rem 2.2rem 2.2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #e5eaf2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 520;
+            color: #1d2f44;
+            margin-bottom: 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #e4e9f2;
+            letter-spacing: -0.01em;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 510;
+            color: #2a3e58;
+            margin: 1.6rem 0 0.6rem;
+        }
+        .card p {
+            margin-bottom: 1rem;
+            color: #2c3f54;
+        }
+        .card p:last-of-type {
+            margin-bottom: 0;
+        }
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1rem;
+            margin: 1.2rem 0 0.2rem;
+        }
+        .card ul li {
+            background: #eef2f8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #1e3852;
+            border: 1px solid #dee4ef;
+        }
+
+        .bg-note {
+            background-color: #f8faff;
+            border-left: 5px solid #949fb0;
+            padding: 1.2rem 1.6rem;
+            border-radius: 18px;
+            margin: 1.4rem 0 0.8rem;
+            font-size: 0.98rem;
+            color: #253746;
+        }
+
+        .faq-item {
+            margin: 1rem 0 0.8rem;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 530;
+            color: #1a314a;
+            margin-bottom: 0.2rem;
+        }
+
+        .inline-link {
+            color: #2f5680;
+            text-decoration: none;
+            border-bottom: 1px dotted #a7b9d0;
+            transition: border-color 0.15s, color 0.15s;
+            font-weight: 470;
+        }
+        .inline-link:hover {
+            color: #0e2d4e;
+            border-bottom: 1px solid #2f5680;
+        }
+
+        /* 页尾卡片 */
+        .footer-note {
+            background: #e7ecf3;
+            border-radius: 26px;
+            padding: 1.8rem 2rem;
+            margin-top: 0.8rem;
+            border: 1px solid #d2dbea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            text-align: center;
+            font-size: 1rem;
+            color: #1c3146;
+        }
+        .footer-note p {
+            margin: 0.4rem 0;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            body {
+                padding: 0 0.9rem 2rem;
+            }
+            .hero {
+                padding: 2rem 1.2rem 1.8rem;
+                margin-top: 1.8rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .card {
+                padding: 1.5rem 1.2rem;
+            }
+            .card h2 {
+                font-size: 1.4rem;
+            }
+            .card ul {
+                gap: 0.2rem 0.7rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 small {
+                font-size: 1rem;
+            }
+            .card {
+                padding: 1.2rem 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <!-- hero 横幅 -->
+        <header class="hero">
+            <h1>
+                彩客 · 信息索引
+                <small>整理 · 归类 · 可溯</small>
+            </h1>
+            <div class="tagline">资料整理与专题索引</div>
+        </header>
+
+        <!-- 背景说明卡片：为什么整理 -->
+        <section class="card">
+            <h2>从资料归档开始</h2>
+            <p>
+                信息检索在多数场景下并非一次性的动作，而是一个反复回溯、交叉核对的过程。以<a href="https://portal-ckw.com" class="inline-link">彩客</a>为锚点的资料页面，并非提供直接答案，而是尝试将分散的素材、参考片段、说明文档按照常见的查询习惯进行结构化整理。归档工作本身不制造新结论，但能让已有内容更易被触及。
+            </p>
+            <p>
+                最初源于一个朴素的想法：将零散的知识卡片、工具说明、版本备注聚合在同一索引下，减少反复检索的消耗。经过几次调整后，逐渐形成了现在的卡片式陈列——每一条目都保留原始来源与上下文，方便回溯与对照。
+            </p>
+            <div class="bg-note">
+                ⚡ 当前索引覆盖三个主要板块：常见操作指引、配置备忘、以及版本更新记录。每个板块均以“可检索 + 可引用”为基线进行组织。
+            </div>
+        </section>
+
+        <!-- 三段自然介绍：信息索引的三层结构 -->
+        <section class="card">
+            <h2>索引的分层设计</h2>
+            <p>
+                为了降低查阅时的认知负荷，将内容拆解为三层颗粒度：<strong>主题标签</strong>（如“权限”、“协议”、“回滚”）、<strong>短描述</strong>（一句话说明适用场景）、以及<strong>相关链接</strong>（指向具体条目或外部参照）。这种结构使得即使初次接触，也能快速判断某条信息是否与当前任务相关。
+            </p>
+            <p>
+                举例来说，在“部署相关”主题下，会列出具体的环境变量说明、启动参数及常见报错对照；而在“协议参考”分区内，则主要存放接口定义与调用示例。每一层都保持独立的更新日期与状态标记。
+            </p>
+            <p>
+                此外，每次新增条目时都会附带一段简短的使用场景，让索引本身不仅仅是标题的堆叠，而是带有上下文的微说明。这种做法的好处是：当隔了一段时间再次使用时，不需要重新回忆当初为什么收录这条内容。
+            </p>
+            <ul>
+                <li>主题标签 · 快速筛选</li>
+                <li>短描述 · 场景前置</li>
+                <li>关联引用 · 可追溯</li>
+            </ul>
+        </section>
+
+        <!-- 第三段：使用与维护原则 -->
+        <section class="card">
+            <h2>索引的维护与边界</h2>
+            <p>
+                索引不是静态的出版物，而是随使用者需求逐步调整的工具页。当前版本里，大约七成的条目来自过去一年内的实际查询记录，剩下三成则属于预留的扩展节点——比如尚未写明的调试笔记、待整理的外部引用片段。这些“占位”同样会在索引标题中注明状态（草稿/待验证/已核对）。
+            </p>
+            <p>
+                同时，索引本身不替代官方文档或原始协议，仅作为定向查找的跳板。如果某个条目长期未被引用或更新，会被标记为“归档”并移至底层，保证活跃索引的整洁度。这种机制虽然增加了一点维护工作量，但对于长期使用来说是一种必要的克制。
+            </p>
+            <p>
+                如果你在翻阅过程中发现某处描述与实际体验有出入，或者觉得某个分类可以更优，都欢迎提出调整建议——索引的改善往往来自实际使用中的细微反馈。
+            </p>
+        </section>
+
+        <!-- FAQ 摘要卡片 (不是完整FAQ，是摘要风格) -->
+        <section class="card">
+            <h2>索引使用 FAQ 摘要</h2>
+            <div class="faq-item">
+                <strong>Q: 如何快速找到某个功能点对应的设置说明？</strong>
+                <p>建议先从顶部标签筛选入手，再配合页面内关键词定位（Ctrl+F）。如果仍无法找到，可能是该条目尚未入库，可尝试通过侧边索引的“未收录”通道提交需求。</p>
+            </div>
+            <div class="faq-item">
+                <strong>Q: 索引中的链接是否都会长期有效？</strong>
+                <p>链接指向的资源以稳定来源优先，但外部引用可能会发生变更。索引会定期检查链接可达性，并在失效条目旁标注「链接待更新」。建议以<a href="https://portal-ckw.com" class="inline-link">彩客</a>主页作为基准入口，索引页内的引用仅作辅助路径。</p>
+            </div>
+            <div class="faq-item">
+                <strong>Q: 看到很多“草稿”状态的条目，是否可以参考？</strong>
+                <p>草稿状态表示内容框架已建立但尚未经过二次核对。可以作为线索参考，但关键决策请以正式文档或已验证条目为准。草稿条目会在标题旁以浅色标签区分。</p>
+            </div>
+        </section>
+
+        <!-- 页尾访问提示 -->
+        <footer class="footer-note">
+            <p>本索引页由<a href="https://portal-ckw.com" class="inline-link">彩客</a>信息整理小组维护，内容定期更新。</p>
+            <p>所有条目均以“可查、可用、可追溯”为整理原则，不做价值判断或操作推荐。</p>
+            <p style="margin-top: 0.8rem; font-size: 0.92rem; color: #3c536c;">—— 回到首页，继续浏览完整索引 ——</p>
+        </footer>
+
+    </div>
+</body>
+</html>

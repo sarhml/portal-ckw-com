@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sarhml.github.io/portal-ckw-com/sitemap.xml
